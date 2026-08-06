@@ -1,10 +1,7 @@
 package Actions;
 
-//import dev.failsafe.internal.util.Assert;
-import org.assertj.core.api.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -14,14 +11,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.time.Duration;
 import java.time.temporal.ChronoUnit;
-import java.util.concurrent.TimeUnit;
 
 
 public class SeleniumActions {
     RemoteWebDriver driver;
     Duration tenSeconds = Duration.of(10, ChronoUnit.SECONDS);
     Duration twentyFiveSeconds = Duration.of(25, ChronoUnit.SECONDS);
-    Duration fourtySeconds = Duration.of(40, ChronoUnit.SECONDS);
+    Duration fortySeconds = Duration.of(40, ChronoUnit.SECONDS);
     private static final Logger logger = LoggerFactory.getLogger(SeleniumActions.class);
     public SeleniumActions(String key) {
         this.driver = BrowserActions.driverMap.get(key);
@@ -36,7 +32,7 @@ public class SeleniumActions {
     public void clickOn(ElementDto ele, Boolean... waitUntilVisibleOnly) {
         By b = returnElementLocatorBy(ele);
         WebElement element;
-        if (waitUntilVisibleOnly.length > 0 && waitUntilVisibleOnly[0] == true) {
+        if (waitUntilVisibleOnly.length > 0 && waitUntilVisibleOnly[0]) {
             element = waitUntil(b, ExpectedConditionsEnum.visibilityOfElementLocated);
         } else {
             element = waitUntil(b, ExpectedConditionsEnum.ElementToBeClickable);
@@ -81,7 +77,7 @@ public class SeleniumActions {
                     element = (new WebDriverWait(driver, twentyFiveSeconds)).until(ExpectedConditions.elementToBeClickable(b));
                     return element;
                 case visibilityOfElementLocated:
-                    element = (new WebDriverWait(driver, fourtySeconds)).until(ExpectedConditions.visibilityOfElementLocated(b));
+                    element = (new WebDriverWait(driver, fortySeconds)).until(ExpectedConditions.visibilityOfElementLocated(b));
                     return element;
                 case attributeToBeNotEmpty:
                     boolean flag = (new WebDriverWait(driver, tenSeconds)).until(ExpectedConditions.attributeToBeNotEmpty(driver.findElement(b), attribute[0]));
@@ -94,7 +90,7 @@ public class SeleniumActions {
                     else element = null;
                     return element;
                 case pageIsLoaded:
-                    driver.manage().timeouts().pageLoadTimeout(15, TimeUnit.SECONDS);
+                    driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(15));
                     return element;
                 default:
                     element = null;
