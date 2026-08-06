@@ -1,1 +1,0 @@
-{"uuid":"d0c725b6-85ca-4c4a-b39a-88a102e15a18","name":"seleniumThreads","children":["d676c509-5401-4bc7-bf27-f7cf889970e3"],"befores":[{"name":"setUp","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1773093713080,"stop":1773093715709}],"afters":[],"start":1773093713075,"stop":1773093746053}
