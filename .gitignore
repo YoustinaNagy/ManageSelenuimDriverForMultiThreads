@@ -39,3 +39,7 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+# allure output
+/allure-results
+/allure-results/*
