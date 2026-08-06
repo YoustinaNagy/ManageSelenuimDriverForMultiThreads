@@ -1,5 +1,6 @@
 package Actions;
 
+import org.assertj.core.api.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
@@ -56,8 +57,7 @@ public class SeleniumActions {
                     webDriver -> ((JavascriptExecutor) webDriver).executeScript("return document.readyState").equals("complete"));
         } else {
             String message = String.format("Element with selector: %s is null", ele.selector);
-//            logger.severe(message);
-//            Assert.fail(message);
+            logger.warn(message);
         }
     }
 
